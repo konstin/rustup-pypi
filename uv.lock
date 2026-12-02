@@ -159,7 +159,7 @@ wheels = [
 
 [[package]]
 name = "rustup"
-version = "1.29.1"
+version = "1.29.2"
 source = { virtual = "." }
 default-groups = ["build", "dev"]
 dependencies = [
