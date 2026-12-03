@@ -157,10 +157,13 @@ def write_metadata(
     wheel = make_message(wheel).as_string()
     write_file(f"{dist_info_dir}/WHEEL", wheel)
 
+    pyproject_toml = Path(__file__).parent.parent.parent.joinpath("pyproject.toml")
+    project = tomllib.loads(pyproject_toml.read_text())["project"]
     metadata = [
         ("Metadata-Version", "2.4"),
         ("Name", name),
         ("Version", get_project_version()),
+        ("Summary", project["description"]),
         ("Description-Content-Type", "text/markdown"),
         ("Project-URL", "Source Code, https://github.com/konstin/rustup-pypi"),
         # Captures both the Python code and rustup
@@ -171,8 +174,7 @@ def write_metadata(
     ).as_string()
     write_file(f"{dist_info_dir}/METADATA", metadata)
 
-    pyproject_toml = Path(__file__).parent.parent.parent.joinpath("pyproject.toml")
-    proxy_names = tomllib.loads(pyproject_toml.read_text())["project"]["scripts"]
+    proxy_names = project["scripts"]
     entry_points = "[console_scripts]\n"
     for proxy_name, proxy_symbol in proxy_names.items():
         entry_points += f"{proxy_name} = {proxy_symbol}\n"

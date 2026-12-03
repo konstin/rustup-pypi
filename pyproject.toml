@@ -1,7 +1,7 @@
 [project]
 name = "rustup"
 version = "1.29.3"
-description = "rustup distribution for PyPI"
+description = "Unofficial distribution of rustup, the Rust toolchain installer"
 readme = "Readme.md"
 authors = [
     { name = "konstin", email = "konstin@mailbox.org" }
