@@ -1,24 +1,14 @@
 from __future__ import annotations
 
 import hashlib
-import sys
+import tomllib
 from collections.abc import Callable, Iterable
 from email.message import EmailMessage
 from functools import lru_cache
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-if sys.version_info >= (3, 11):
-    from httpx2 import AsyncClient
-else:
-    from httpx import AsyncClient
-
-try:
-    import tomllib  # ty: ignore
-except ModuleNotFoundError:
-    # noinspection PyUnresolvedReferences
-    import tomli as tomllib  # ty: ignore
-
+from httpx2 import AsyncClient
 
 name = "rustup"
 rustup_targets = {
@@ -167,6 +157,7 @@ def write_metadata(
         ("Metadata-Version", "2.4"),
         ("Name", name),
         ("Version", get_project_version()),
+        ("Requires-Python", project["requires-python"]),
         ("Summary", project["description"]),
         ("Description-Content-Type", "text/markdown"),
         ("Project-URL", "Source Code, https://github.com/konstin/rustup-pypi"),

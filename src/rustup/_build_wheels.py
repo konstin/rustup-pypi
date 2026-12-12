@@ -3,15 +3,10 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
+from httpx2 import AsyncClient
 from tqdm import tqdm
 
-from ._build_wheel import (
-    AsyncClient,
-    download_binary,
-    pypi_targets,
-    rustup_targets,
-    write_wheel,
-)
+from ._build_wheel import download_binary, pypi_targets, rustup_targets, write_wheel
 
 
 async def download_all_binaries(binary_dir: Path):
