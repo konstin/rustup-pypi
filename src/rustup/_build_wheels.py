@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import ssl
 from pathlib import Path
 
 from httpx2 import AsyncClient
@@ -12,7 +13,7 @@ from ._build_wheel import download_binary, pypi_targets, rustup_targets, write_w
 async def download_all_binaries(binary_dir: Path):
     binary_dir.mkdir(exist_ok=True)
     binary_dir.joinpath(".gitignore").write_text("*\n")
-    async with AsyncClient() as client:
+    async with AsyncClient(verify=ssl.create_default_context()) as client:
         tasks = []
         for target_triple in pypi_targets:
             task = download_binary(client, target_triple, binary_dir)
