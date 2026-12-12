@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import tomllib
 from collections.abc import Callable, Iterable
 from email.message import EmailMessage
 from functools import lru_cache
@@ -8,13 +9,6 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from httpx import AsyncClient
-
-try:
-    import tomllib  # ty: ignore
-except ModuleNotFoundError:
-    # noinspection PyUnresolvedReferences
-    import tomli as tomllib  # ty: ignore
-
 
 name = "rustup"
 rustup_targets = {
@@ -163,6 +157,7 @@ def write_metadata(
         ("Metadata-Version", "2.4"),
         ("Name", name),
         ("Version", get_project_version()),
+        ("Requires-Python", project["requires-python"]),
         ("Summary", project["description"]),
         ("Description-Content-Type", "text/markdown"),
         ("Project-URL", "Source Code, https://github.com/konstin/rustup-pypi"),
