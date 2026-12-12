@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 
 name = "rustup"
 rustup_targets = {

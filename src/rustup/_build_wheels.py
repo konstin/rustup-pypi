@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path
 
-from httpx import AsyncClient
+from httpx2 import AsyncClient
 from tqdm import tqdm
 
 from ._build_wheel import download_binary, pypi_targets, rustup_targets, write_wheel

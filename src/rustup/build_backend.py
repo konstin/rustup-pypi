@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import asyncio
 import sys
+import sysconfig
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from httpx import AsyncClient
-from puccinialin import get_triple
+from httpx2 import AsyncClient
+from packaging.tags import platform_tags
 from uv_build import build_sdist, get_requires_for_build_sdist
 
 from ._build_wheel import (
@@ -51,6 +52,14 @@ async def _download_binary(binary_dir: Path, target_triple: str):
         await download_binary(client, target_triple, binary_dir)
 
 
+def _get_target_triple() -> str:
+    targets = {tag: triple for triple, tag in pypi_targets.items()}
+    for tag in platform_tags():
+        if tag in targets:
+            return targets[tag]
+    raise RuntimeError(f"No rustup binary available for {sysconfig.get_platform()}")
+
+
 def build_wheel(
     wheel_directory: str,
     config_settings: dict[str, str] | None = None,
@@ -59,7 +68,7 @@ def build_wheel(
     if config_settings:
         print("Warning: config_settings not supported", file=sys.stderr)
     with TemporaryDirectory() as binary_dir:
-        target_triple = get_triple(sys.stderr)
+        target_triple = _get_target_triple()
         asyncio.run(_download_binary(Path(binary_dir), target_triple))
         wheel_filename = write_wheel(
             Path(binary_dir),
