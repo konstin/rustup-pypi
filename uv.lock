@@ -1,6 +1,7 @@
 version = 1
 revision = 5
 requires-python = ">=3.11"
+requires-preview-features = ["lock-without-metadata"]
 resolution-markers = [
     "python_full_version >= '3.12' and sys_platform == 'emscripten'",
     "python_full_version < '3.12' or sys_platform != 'emscripten'",
@@ -9,9 +10,6 @@ resolution-markers = [
 [options]
 exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
 exclude-newer-span = "P3D"
-
-[options.exclude-newer-package]
-certifi = "2026-10-20T02:24:17Z"
 
 [[package]]
 name = "anyio"
@@ -144,22 +142,6 @@ build = [
 dev = [
     { name = "ruff" },
     { name = "ty" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "httpx2", specifier = ">=2.18.1,<3" },
-    { name = "tqdm", specifier = ">=4.67.1,<5.0.0" },
-]
-
-[package.metadata.requires-dev]
-build = [
-    { name = "packaging", specifier = ">=26.0,<27" },
-    { name = "uv-build", specifier = ">=0.10.0,<0.11.0" },
-]
-dev = [
-    { name = "ruff", specifier = ">=0.16.0,<0.17.0" },
-    { name = "ty", specifier = ">=0.0.64" },
 ]
 
 [[package]]

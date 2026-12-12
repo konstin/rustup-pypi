@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import ssl
 import sys
 import sysconfig
 from pathlib import Path
@@ -48,7 +49,7 @@ def prepare_metadata_for_build_wheel(metadata_directory: str) -> str:
 
 
 async def _download_binary(binary_dir: Path, target_triple: str):
-    async with AsyncClient() as client:
+    async with AsyncClient(verify=ssl.create_default_context()) as client:
         await download_binary(client, target_triple, binary_dir)
 
 
