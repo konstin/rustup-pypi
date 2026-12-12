@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 import hashlib
+import sys
 from collections.abc import Callable, Iterable
 from email.message import EmailMessage
 from functools import lru_cache
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from httpx import AsyncClient
+if sys.version_info >= (3, 11):
+    from httpx2 import AsyncClient
+else:
+    from httpx import AsyncClient
 
 try:
     import tomllib  # ty: ignore

@@ -9,7 +9,8 @@ authors = [
 # `sys.orig_argv` was introduced in Python 3.10
 requires-python = ">=3.10"
 dependencies = [
-    "httpx>=0.28.1,<0.29.0",
+    "httpx>=0.28.1,<0.29.0; python_version < '3.11'",
+    "httpx2>=2.18.1,<3; python_version >= '3.11'",
     "tqdm>=4.67.1,<5.0.0",
 ]
 # Same license as rustup
@@ -51,7 +52,8 @@ default-groups = ["build", "dev"]
 
 [build-system]
 requires = [
-    "httpx>=0.28.1,<0.29.0",
+    "httpx>=0.28.1,<0.29.0; python_version < '3.11'",
+    "httpx2>=2.18.1,<3; python_version >= '3.11'",
     "tqdm>=4.67.1,<5.0.0",
     "uv_build>=0.10.0,<0.11.0",
     "puccinialin>=0.1.0,<0.2.0",

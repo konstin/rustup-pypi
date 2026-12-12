@@ -5,11 +5,11 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from httpx import AsyncClient
 from puccinialin import get_triple
 from uv_build import build_sdist, get_requires_for_build_sdist
 
 from ._build_wheel import (
+    AsyncClient,
     download_binary,
     get_dist_info_dir,
     pypi_targets,
