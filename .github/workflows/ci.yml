@@ -5,6 +5,9 @@ on:
     branches: ["main"]
   pull_request:
 
+env:
+  UV_PREVIEW: "1"
+
 jobs:
   build:
     strategy:
